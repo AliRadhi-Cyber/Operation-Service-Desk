@@ -1,4 +1,6 @@
-# Day 1 — Evidence Index
+# Lab Evidence Index
+
+## Day 1 — Network discovery and troubleshooting
 
 **Project:** Operation Service Desk  
 **Author:** Ali Radhi  
@@ -28,3 +30,14 @@ The investigation supports Windows Firewall filtering of inbound ICMP on the lap
 - [Network Discovery Report](../01-Network-Discovery/Network-Discovery-Report.md)
 - [Command Reference](../02-Network-Troubleshooting/Command-Reference.md)
 - [INC-001 — Network Connectivity](../03-Incident-Reports/INC-001-Network-Connectivity.md)
+
+## Day 2 — Windows Server, Active Directory, IAM and security auditing
+
+**Lab date:** December 22, 2026
+
+| Evidence | Observation |
+|---|---|
+| [Day-2-AD-IAM-SOC-Evidence.pdf](Day-2-AD-IAM-SOC-Evidence.pdf) | 20 original cropped and redacted photographs documenting the server deployment, domain controller validation, DNS, OUs, user and group membership, password reset, and Event 4724. |
+| [INC-002-Redacted-Evidence.pdf](INC-002-Redacted-Evidence.pdf) | Original screen photographs showing the historical Defender intelligence update failure and subsequent live protection status. |
+
+These were collected in an authorized home lab. The employee identities are fictional. The records verify the password reset and audit event; client sign-in and permissions testing remain pending.

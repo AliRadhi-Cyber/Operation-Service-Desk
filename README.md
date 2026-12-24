@@ -107,6 +107,28 @@ Verify internal-network settings, add a domain-capable Windows client, validate 
 
 All company users are fictional and activity occurred in an authorized home lab. Screenshots are original screen photos cropped and redacted for privacy.
 
+## Day 3 — Windows 11 domain join, service desk recovery & endpoint access policy
+
+**December 24, 2026 | Home lab**
+
+- Built OSD-WS01 in VirtualBox, configured UEFI, Secure Boot, TPM 2.0, static IPv4 and domain DNS.
+- Validated connectivity and Active Directory domain discovery, then joined the workstation to osd.test.
+- Resolved a simulated forgotten-password ticket for James Carter; verified the user's successful password change, workstation sign-in and IT Support group membership.
+- Correlated Security Event 4724 (administrator password reset) with Event 4723 (user password change) from the domain controller.
+- Created the OSD-Endpoint-Access-Standard workstation GPO and configured the sign-in notice, 10-minute inactivity limit, secure UAC credential prompt and logon auditing.
+
+### Day 3 deliverables
+
+- [Workstation onboarding and endpoint access policy](04-Active-Directory/Day-3-Domain-Workstation-and-Endpoint-Policy.md)
+- [HD-002: Domain password recovery](05-Help-Desk-Tickets/HD-002-Domain-Password-Recovery.md)
+- [SOC-002: Password reset and change correlation](06-SOC-Investigations/SOC-002-Password-Reset-and-Change-Correlation.md)
+- [Updated isolated domain topology](07-Architecture/Day-3-Domain-Lab-Topology.md)
+- [Day 3 redacted screen-photo evidence](08-Evidence-Screenshots/Day-3-Domain-Workstation-and-Security-Evidence.pdf)
+
+### Next milestones
+
+Verify GPO scope and actual application on OSD-WS01, check effective auditing, Defender and firewall configuration, test the workstation's security controls, and investigate additional authentication events. Confirm coordinated VM snapshots. The custom GPO is configured in the editor; its enforcement has not yet been validated. The earlier Day 2 password-recovery ticket for the fictional HR employee still awaits that employee's sign-in test.
+
 ## Project Roadmap
 
 - [x] Network discovery
@@ -118,11 +140,13 @@ All company users are fictional and activity occurred in an authorized home lab.
 - [x] Active Directory configuration
 - [x] Organizational unit management
 - [x] User and group administration
-- [ ] Group Policy configuration
+- [x] Initial Group Policy configuration in editor
+- [ ] Effective Group Policy and security control validation
 - [x] Initial help desk ticket simulation (password reset)
 - [x] SOC audit investigation (Event 4724)
 - [x] Domain controller baseline snapshot
-- [ ] Domain client join and employee sign-in
+- [x] Domain client join and employee sign-in (jcarter)
+- [x] HD-002 password recovery and SOC-002 audit correlation
 - [ ] Additional help desk ticket simulations and security event investigations
 - [ ] Final technical documentation
 
@@ -142,6 +166,8 @@ All company users are fictional and activity occurred in an authorized home lab.
 - PowerShell verification
 - Password reset troubleshooting
 - Windows Security audit event analysis
+- Windows 11 domain onboarding and identity validation
+- Workstation Group Policy configuration and least-privilege review
 
 ## Disclaimer
 

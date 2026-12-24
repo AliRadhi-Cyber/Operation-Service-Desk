@@ -129,13 +129,24 @@ All company users are fictional and activity occurred in an authorized home lab.
 
 Verify GPO scope and actual application on OSD-WS01, check effective auditing, Defender and firewall configuration, test the workstation's security controls, and investigate additional authentication events. Confirm coordinated VM snapshots. The custom GPO is configured in the editor; its enforcement has not yet been validated. The earlier Day 2 password-recovery ticket for the fictional HR employee still awaits that employee's sign-in test.
 
+### SOC-003 — Network port and process investigation (bonus exercise)
+
+**December 24, 2026 | Physical home-lab endpoints**
+
+- Enumerated listening TCP ports on the Windows desktop and correlated port 5432 with `postgres.exe` and ports 8000, 8089 and 9997 with `splunkd.exe`.
+- Verified the PostgreSQL executable path within Splunk, checked its valid Splunk LLC digital signature, and identified the reported parent process as `splunk-supervisor.exe`.
+- Observed five local loopback TCP connections. A separate physical Windows laptop could not connect to the database port; the reason for the failed connection and broader network exposure remain unverified.
+- Assessed the observed activity as consistent with the installed application; no containment or configuration changes were made.
+
+[Investigation report](06-SOC-Investigations/SOC-003-Network-Port-and-Process-Investigation.md) | [Redacted terminal evidence](08-Evidence-Screenshots/SOC-003-Redacted-Evidence.pdf)
+
 ## Project Roadmap
 
 - [x] Network discovery
 - [x] Local connectivity troubleshooting
 - [x] Firewall investigation
 - [x] DNS resolution testing
-- [ ] Additional network diagnostics
+- [x] Additional network diagnostics (TCP port discovery and reachability test)
 - [x] Windows Server installation
 - [x] Active Directory configuration
 - [x] Organizational unit management
@@ -147,6 +158,7 @@ Verify GPO scope and actual application on OSD-WS01, check effective auditing, D
 - [x] Domain controller baseline snapshot
 - [x] Domain client join and employee sign-in (jcarter)
 - [x] HD-002 password recovery and SOC-002 audit correlation
+- [x] SOC-003 port-to-process investigation and LAN reachability test
 - [ ] Additional help desk ticket simulations and security event investigations
 - [ ] Final technical documentation
 
@@ -168,6 +180,9 @@ Verify GPO scope and actual application on OSD-WS01, check effective auditing, D
 - Windows Security audit event analysis
 - Windows 11 domain onboarding and identity validation
 - Workstation Group Policy configuration and least-privilege review
+- TCP listener and connection enumeration
+- Process-to-port correlation, executable and signature verification
+- Parent-process investigation and scoped LAN exposure testing
 
 ## Disclaimer
 

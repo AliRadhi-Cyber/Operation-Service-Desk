@@ -140,6 +140,22 @@ Verify GPO scope and actual application on OSD-WS01, check effective auditing, D
 
 [Investigation report](06-SOC-Investigations/SOC-003-Network-Port-and-Process-Investigation.md) | [Redacted terminal evidence](08-Evidence-Screenshots/SOC-003-Redacted-Evidence.pdf)
 
+## Day 4 — Collaborative service desk, identity and remote access
+
+**December 25, 2026 | Authorized home lab**
+
+- Validated the endpoint sign-in banner and observed the administrator credential prompt for a standard user. A simulated password reset remains open after policy rejection.
+- Investigated wired-to-wireless connectivity with ARP, IP configuration and a restricted firewall test. The laptop-to-desktop ping improved from timeout to 4/4 replies, then the temporary rule was removed.
+- Assessed available RAM across three physical systems and reused the existing Windows 11 guest rather than adding another VM.
+- Onboarded a second operator using an individual standard domain account; verified current account settings and correlated its creation with Security Event ID 4720.
+- Preserved the isolated domain adapter, added a separate host-only network path, established a static guest address, and implemented IP-restricted local TCP forwarding for RDP.
+- Independently compared the client's presented certificate thumbprint with the guest certificate. Resolved a remote-login authorization failure through the workstation's local Remote Desktop Users group.
+- Verified the remote client display, workstation identity and standard-user command context. Live session auditing, full effective-policy validation and a separate simultaneous-operation test remain follow-up items.
+
+[Day 4 technical report and sanitized evidence register](04-Active-Directory/Day-4-Collaborative-Service-Desk-and-Remote-Access.md)
+
+Public evidence is presented as transcribed observations; raw screen photos and identifying network details are not published.
+
 ## Project Roadmap
 
 - [x] Network discovery
@@ -152,14 +168,16 @@ Verify GPO scope and actual application on OSD-WS01, check effective auditing, D
 - [x] Organizational unit management
 - [x] User and group administration
 - [x] Initial Group Policy configuration in editor
-- [ ] Effective Group Policy and security control validation
+- [ ] Effective Group Policy and security control validation (banner and UAC behavior observed on Day 4; full validation pending)
 - [x] Initial help desk ticket simulation (password reset)
 - [x] SOC audit investigation (Event 4724)
 - [x] Domain controller baseline snapshot
 - [x] Domain client join and employee sign-in (jcarter)
 - [x] HD-002 password recovery and SOC-002 audit correlation
 - [x] SOC-003 port-to-process investigation and LAN reachability test
-- [ ] Additional help desk ticket simulations and security event investigations
+- [x] Day 4 second-operator onboarding and account creation audit (Event 4720)
+- [x] Day 4 local remote workstation connectivity and group-based access troubleshooting
+- [ ] RDP logon audit correlation, negative access testing, remaining help desk tickets and security event investigations
 - [ ] Final technical documentation
 
 ## Skills Demonstrated
@@ -183,6 +201,9 @@ Verify GPO scope and actual application on OSD-WS01, check effective auditing, D
 - TCP listener and connection enumeration
 - Process-to-port correlation, executable and signature verification
 - Parent-process investigation and scoped LAN exposure testing
+- Hardware resource assessment and collaborative lab planning
+- Host-only networking, static address assignment and scoped TCP forwarding
+- Remote Desktop certificate verification and local security group troubleshooting
 
 ## Disclaimer
 

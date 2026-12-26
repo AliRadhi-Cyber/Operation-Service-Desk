@@ -84,7 +84,7 @@ Connectivity was successfully verified during controlled testing. The original f
 **December 22, 2026 | Home lab**
 
 - Deployed Windows Server 2025 Standard Evaluation in VirtualBox and configured a static IPv4 address.
-- Built the isolated osd.test Active Directory forest with DNS, a writable global catalog domain controller, and verified selected DCDiag tests, LDAP DNS records, SYSVOL and NETLOGON.
+- Built the isolated lab domain Active Directory forest with DNS, a writable global catalog domain controller, and verified selected DCDiag tests, LDAP DNS records, SYSVOL and NETLOGON.
 - Created eight custom OUs (one parent, seven children), five fictional employees and five department security groups. Confirmed all five group memberships with PowerShell.
 - Investigated an existing Defender update failure on the Windows host and verified that newer intelligence signatures were present; no manual remediation was required.
 - Simulated an HR employee password reset, diagnosed password policy rejection, then successfully reset the password without weakening the policy.
@@ -111,11 +111,11 @@ All company users are fictional and activity occurred in an authorized home lab.
 
 **December 24, 2026 | Home lab**
 
-- Built OSD-WS01 in VirtualBox, configured UEFI, Secure Boot, TPM 2.0, static IPv4 and domain DNS.
-- Validated connectivity and Active Directory domain discovery, then joined the workstation to osd.test.
+- Built the domain workstation in VirtualBox, configured UEFI, Secure Boot, TPM 2.0, static IPv4 and domain DNS.
+- Validated connectivity and Active Directory domain discovery, then joined the workstation to lab domain.
 - Resolved a simulated forgotten-password ticket for James Carter; verified the user's successful password change, workstation sign-in and IT Support group membership.
 - Correlated Security Event 4724 (administrator password reset) with Event 4723 (user password change) from the domain controller.
-- Created the OSD-Endpoint-Access-Standard workstation GPO and configured the sign-in notice, 10-minute inactivity limit, secure UAC credential prompt and logon auditing.
+- Created the workstation access-policy GPO and configured the sign-in notice, 10-minute inactivity limit, secure UAC credential prompt and logon auditing.
 
 ### Day 3 deliverables
 
@@ -127,7 +127,7 @@ All company users are fictional and activity occurred in an authorized home lab.
 
 ### Next milestones
 
-Verify GPO scope and actual application on OSD-WS01, check effective auditing, Defender and firewall configuration, test the workstation's security controls, and investigate additional authentication events. Confirm coordinated VM snapshots. The custom GPO is configured in the editor; its enforcement has not yet been validated. The earlier Day 2 password-recovery ticket for the fictional HR employee still awaits that employee's sign-in test.
+Verify GPO scope and actual application on the domain workstation, check effective auditing, Defender and firewall configuration, test the workstation's security controls, and investigate additional authentication events. Confirm coordinated VM snapshots. The custom GPO is configured in the editor; its enforcement has not yet been validated. The earlier Day 2 password-recovery ticket for the fictional HR employee still awaits that employee's sign-in test.
 
 ### SOC-003 — Network port and process investigation (bonus exercise)
 
@@ -144,7 +144,7 @@ Verify GPO scope and actual application on OSD-WS01, check effective auditing, D
 
 **December 25, 2026 | Authorized home lab**
 
-- Validated the endpoint sign-in banner and observed the administrator credential prompt for a standard user. A simulated password reset remains open after policy rejection.
+- Validated the endpoint sign-in banner and observed the administrator credential prompt for a standard user. A simulated password reset remained open at the end of Day 4 after policy rejection; [HD-003 was resolved on Day 5](05-Help-Desk-Tickets/HD-003-Password-Recovery.md).
 - Investigated wired-to-wireless connectivity with ARP, IP configuration and a restricted firewall test. The laptop-to-desktop ping improved from timeout to 4/4 replies, then the temporary rule was removed.
 - Assessed available RAM across three physical systems and reused the existing Windows 11 guest rather than adding another VM.
 - Onboarded a second operator using an individual standard domain account; verified current account settings and correlated its creation with Security Event ID 4720.
@@ -155,6 +155,23 @@ Verify GPO scope and actual application on OSD-WS01, check effective auditing, D
 [Day 4 technical report and sanitized evidence register](04-Active-Directory/Day-4-Collaborative-Service-Desk-and-Remote-Access.md)
 
 Public evidence is presented as transcribed observations; raw screen photos and identifying network details are not published.
+
+## Day 5 — Password Recovery and SOC Log Investigation
+
+**December 26, 2026**
+
+Today I went back to an unresolved password reset ticket from Day 4. I checked the Active Directory password policy, successfully reset the employee's password without weakening the policy, and verified the employee could sign into the workstation.
+
+I then investigated the Windows Security logs and traced the administrator password reset, employee password change and successful workstation login. I also learned the difference between an initial interactive sign-in and a workstation unlock when reviewing Event 4624.
+
+I'm starting a dedicated knowledge base alongside the service desk tickets and SOC investigations so I can document each fix and refer back to it as the lab grows.
+
+- [Day 5 lab notes and evidence register](04-Active-Directory/Day-5-Password-Recovery-and-Security-Audit.md)
+- [HD-003 — Password recovery](05-Help-Desk-Tickets/HD-003-Password-Recovery.md)
+- [SOC-004 — Authentication event investigation](06-SOC-Investigations/SOC-004-Authentication-Event-Correlation.md)
+- [KB-001 — Active Directory password recovery](09-Knowledge-Base/KB-001-Active-Directory-Password-Recovery.md)
+
+**Next up:** Review account lockout controls, test failed authentication and account recovery, and continue working toward SIEM monitoring.
 
 ## Project Roadmap
 
@@ -172,11 +189,15 @@ Public evidence is presented as transcribed observations; raw screen photos and 
 - [x] Initial help desk ticket simulation (password reset)
 - [x] SOC audit investigation (Event 4724)
 - [x] Domain controller baseline snapshot
-- [x] Domain client join and employee sign-in (jcarter)
+- [x] Domain client join and employee sign-in
 - [x] HD-002 password recovery and SOC-002 audit correlation
 - [x] SOC-003 port-to-process investigation and LAN reachability test
 - [x] Day 4 second-operator onboarding and account creation audit (Event 4720)
 - [x] Day 4 local remote workstation connectivity and group-based access troubleshooting
+- [x] HD-003 password recovery and successful workstation sign-in.
+- [x] SOC-004 password reset, password change, sign-in and unlock event investigation.
+- [x] First knowledge base article (KB-001).
+- [ ] Account lockout and failed-authentication testing.
 - [ ] RDP logon audit correlation, negative access testing, remaining help desk tickets and security event investigations
 - [ ] Final technical documentation
 
